@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 24th Birthday, Blu! 🖤</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Figtree (300 - 800) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        graphite: '#171717',
+                        charcoal: '#222222',
+                        deepgray: '#2E2E2E',
+                        slategray: '#555555',
+                        coolgray: '#858585',
+                        lightgray: '#B5B5B5',
+                        mistgray: '#D9D9D7',
+                        offwhite: '#EDEDEB',
+                        softwhite: '#F5F5F3',
+                        purewhite: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['"Figtree"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling - Obsidian Black Palette */
+        body {
+            background-color: #0A0A0A;
+            color: #F5F5F3;
+            font-family: 'Figtree', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 45%);
+        }
+
+        /* Subtle Monochrome Floating Stars */
+        .star {
+            position: fixed;
+            background: #EDEDEB;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.08; transform: scale(0.75); }
+            50% { opacity: 0.65; transform: scale(1.25); box-shadow: 0 0 6px rgba(255, 255, 255, 0.7); }
+        }
+
+        /* Glass / Monochrome Surface Card */
+        .mono-card {
+            background: rgba(23, 23, 23, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #2E2E2E;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Envelope Gate Transition */
+        #envelope-gate {
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        #envelope-gate.hidden-gate {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
+        /* Gentle Float Animation */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-slow {
+            animation: gentleFloat 4.2s ease-in-out infinite;
+        }
+
+        /* Candle Flame Animation (Soft Monochrome White Glow) */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+            25% { transform: scale(1.06, 0.94) rotate(2deg); opacity: 1; }
+            50% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 0.88; }
+            75% { transform: scale(1.04, 0.98) rotate(2.5deg); opacity: 1; }
+        }
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 0.9s ease-in-out infinite;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .flame.extinguished {
+            opacity: 0 !important;
+            transform: scale(0) translateY(-10px) !important;
+            animation: none;
+        }
+
+        /* Smoke rising after candle blown out */
+        @keyframes riseSmoke {
+            0% { opacity: 0.7; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-38px) scale(2.3); }
+        }
+        .smoke-puff {
+            opacity: 0;
+        }
+        .smoke-puff.active {
+            animation: riseSmoke 1.6s ease-out forwards;
+        }
+
+        /* Flip Card 3D Effect */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Reveal on Scroll */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Grayscale Photo Editorial Filter */
+        .photo-bw {
+            filter: grayscale(100%) contrast(1.08);
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+        .photo-bw:hover {
+            transform: scale(1.02);
+            filter: grayscale(100%) contrast(1.14);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purewhite selection:text-obsidian">
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Background Stars Container -->
+    <div id="stars-container" aria-hidden="true"></div>
+
+    <!-- ==========================================
+         1. HALAMAN PEMBUKA (ENVELOPE GATE)
+    =========================================== -->
+    <div id="envelope-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-obsidian">
+        <div class="max-w-md w-full mono-card rounded-3xl p-8 sm:p-10 float-slow border border-deepgray relative overflow-hidden">
+            <!-- Subtle Ambient Light -->
+            <div class="absolute -top-16 -right-16 w-40 h-40 bg-purewhite/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-purewhite/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Minimalist Monochrome Cool Beagle / Snoopy-Inspired SVG -->
+            <div class="mb-5 flex justify-center">
+                <svg class="w-28 h-28 text-softwhite" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi garis beagle berkacamata hitam">
+                    <!-- Subtle Circle Badge -->
+                    <circle cx="60" cy="60" r="52" stroke="#2E2E2E" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <!-- Snoopy-inspired Head Silhouette (Line Art) -->
+                    <path d="M36 52C36 37 47 28 60 28C70 28 76 34 78 41C85 41 92 46 92 53C92 60 85 65 76 65C73 74 67 80 58 80C46 80 36 69 36 52Z" fill="#F5F5F3" stroke="#0A0A0A" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Floppy Black Ear -->
+                    <path d="M48 45C42 48 39 58 41 69C42 74 46 76 49 72C52 67 52 55 48 45Z" fill="#0A0A0A"/>
+                    <!-- Cool Sunglasses -->
+                    <rect x="53" y="42" width="15" height="10" rx="4" fill="#0A0A0A"/>
+                    <rect x="70" y="42" width="13" height="10" rx="4" fill="#0A0A0A"/>
+                    <path d="M68 46H70" stroke="#0A0A0A" stroke-width="2.5"/>
+                    <path d="M48 44L53 45" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Glass Glint -->
+                    <path d="M56 45L60 49" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
+                    <path d="M73 45L76 48" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
+                    <!-- Nose -->
+                    <ellipse cx="90" cy="49" rx="3.5" ry="2.5" fill="#0A0A0A"/>
+                    <!-- Happy Smile -->
+                    <path d="M63 63C68 67 76 66 80 61" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Collar -->
+                    <path d="M53 79C58 81 65 81 70 79" stroke="#222222" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Floating Mini Heart -->
+                    <path d="M88 28C88 28 83 24.8 83 21.8C83 20.2 84.2 19 85.7 19C86.7 19 87.6 19.6 88 20.4C88.4 19.6 89.3 19 90.3 19C91.8 19 93 20.2 93 21.8C93 24.8 88 28 88 28Z" fill="#FFFFFF"/>
+                </svg>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.28em] text-coolgray mb-2 font-medium">30 Desember 2026</p>
+            <h1 class="text-3xl sm:text-4xl font-bold text-purewhite tracking-tight mb-3">
+                Untuk Blu
+            </h1>
+            <p class="text-lightgray text-sm sm:text-base mb-8 leading-relaxed font-normal">
+                Sebuah ucapan sederhana penuh sayang dari <span class="text-purewhite font-semibold">Mima</span> untuk merayakan hari ulang tahunmu yang ke-24.
+            </p>
+
+            <button id="open-gate-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-purewhite text-obsidian font-semibold text-sm sm:text-base shadow-lg hover:bg-mistgray hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                Buka Surat Ulang Tahun
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN CONTENT WRAPPER
+    =========================================== -->
+    <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-1000">
+
+        <!-- Floating Audio & Confetti Controls (Monochrome) -->
+        <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+            <button id="confetti-btn" title="Tabur Confetti Lagi" class="p-3 rounded-full bg-graphite border border-deepgray text-purewhite hover:bg-charcoal hover:scale-110 active:scale-95 transition-all shadow-lg cursor-pointer" aria-label="Tabur confetti">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                </svg>
+            </button>
+            <button id="music-btn" title="Putar Melodi Ulang Tahun" class="flex items-center gap-2 px-4 py-3 rounded-full bg-graphite border border-deepgray text-softwhite hover:bg-charcoal hover:scale-105 active:scale-95 transition-all shadow-lg text-xs font-medium cursor-pointer" aria-label="Putar melodi ulang tahun">
+                <svg id="music-svg" class="w-4 h-4 text-purewhite" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+                </svg>
+                <span id="music-label" class="hidden sm:inline">Putar Melodi</span>
+            </button>
+        </div>
+
+        <!-- ==========================================
+             2. HERO SECTION & INTERACTIVE CAKE
+        =========================================== -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center relative">
+            <!-- Top Minimalist Header Badge -->
+            <div class="max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-graphite border border-deepgray text-mistgray text-xs font-medium tracking-[0.22em] uppercase mb-8">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purewhite"></span>
+                    30 Desember 2026
+                    <span class="w-1.5 h-1.5 rounded-full bg-purewhite"></span>
+                </div>
+
+                <!-- Hero Heading with Prominent 24 -->
+                <div class="mb-3">
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-coolgray font-semibold">Celebrating</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-purewhite tracking-tight leading-[1.08] mb-4">
+                    Happy <span class="text-transparent bg-clip-text bg-gradient-to-b from-purewhite via-mistgray to-coolgray">24th</span> Birthday,<br class="hidden sm:block"> Blu!
+                </h1>
+
+                <p class="text-base sm:text-xl text-lightgray font-light tracking-wide mb-10">
+                    Untuk <span class="text-purewhite font-medium">Surya</span> — dari Mima, dengan penuh sayang.
+                </p>
+
+                <!-- Interactive Monochrome Birthday Cake SVG -->
+                <div class="my-6 flex flex-col items-center">
+                    <div id="cake-container" class="relative cursor-pointer group select-none" role="button" tabindex="0" aria-label="Klik untuk meniup lilin ulang tahun">
+                        <svg class="w-56 h-56 sm:w-64 sm:h-64 drop-shadow-2xl transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Soft White Glow behind cake -->
+                            <circle cx="110" cy="115" r="82" fill="url(#cakeMonoGlow)" opacity="0.5"/>
+
+                            <!-- Cake Plate -->
+                            <ellipse cx="110" cy="182" rx="82" ry="13" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+
+                            <!-- Bottom Cake Tier -->
+                            <path d="M46 135C46 130 50 126 55 126H165C170 126 174 130 174 135V170C174 176 169 180 163 180H57C51 180 46 176 46 170V135Z" fill="#171717" stroke="#2E2E2E" stroke-width="1.5"/>
+                            <!-- Bottom Tier Stripe -->
+                            <path d="M46 150C62 156 78 146 94 152C110 158 126 146 142 152C158 158 174 150 174 150V170C174 176 169 180 163 180H57C51 180 46 176 46 170V150Z" fill="#222222"/>
+
+                            <!-- Cream Frosting Bottom Tier (Soft White) -->
+                            <path d="M44 130C44 125 48 122 53 122H167C172 122 176 125 176 130C176 134 172 138 168 136C163 133 158 143 151 143C144 143 140 132 132 135C124 138 120 147 110 147C100 147 96 138 88 135C80 132 76 143 69 143C62 143 57 133 52 136C48 138 44 134 44 130Z" fill="#EDEDEB"/>
+
+                            <!-- Top Cake Tier -->
+                            <path d="M68 92C68 88 71 85 75 85H145C149 85 152 88 152 92V122H68V92Z" fill="#222222" stroke="#3A3A3A" stroke-width="1.2"/>
+                            <!-- Frosting Top Tier -->
+                            <path d="M66 90C66 85 70 82 75 82H145C150 82 154 85 154 90C154 95 148 97 143 95C137 92 134 102 127 102C120 102 116 93 110 93C104 93 100 102 93 102C86 102 83 92 77 95C72 97 66 95 66 90Z" fill="#F5F5F3"/>
+
+                            <!-- Minimalist Silver/White Pearls -->
+                            <circle cx="64" cy="166" r="2.2" fill="#B5B5B5"/>
+                            <circle cx="84" cy="170" r="2.2" fill="#EDEDEB"/>
+                            <circle cx="110" cy="172" r="2.8" fill="#FFFFFF"/>
+                            <circle cx="136" cy="170" r="2.2" fill="#EDEDEB"/>
+                            <circle cx="156" cy="166" r="2.2" fill="#B5B5B5"/>
+
+                            <!-- 3 Sleek Monochrome Candles -->
+                            <!-- Left Candle -->
+                            <rect x="86" y="54" width="8" height="29" rx="2" fill="#D9D9D7"/>
+                            <path d="M86 62L94 58M86 70L94 66M86 78L94 74" stroke="#555555" stroke-width="1.2" stroke-opacity="0.6"/>
+                            <!-- Center Candle -->
+                            <rect x="106" y="46" width="8" height="37" rx="2" fill="#FFFFFF"/>
+                            <path d="M106 54L114 50M106 62L114 58M106 70L114 66" stroke="#2E2E2E" stroke-width="1.2" stroke-opacity="0.5"/>
+                            <!-- Right Candle -->
+                            <rect x="126" y="54" width="8" height="29" rx="2" fill="#D9D9D7"/>
+                            <path d="M126 62L134 58M126 70L134 66M126 78L134 74" stroke="#555555" stroke-width="1.2" stroke-opacity="0.6"/>
+
+                            <!-- Flames (Glowing Warm-White Monochrome) -->
+                            <g id="candle-flames">
+                                <g class="flame" style="animation-delay: 0s;">
+                                    <path d="M90 36C90 36 95.5 44 95.5 49C95.5 52.2 93 54.8 90 54.8C87 54.8 84.5 52.2 84.5 49C84.5 44 90 36 90 36Z" fill="#EDEDEB"/>
+                                    <path d="M90 42C90 42 92.8 46.5 92.8 49.5C92.8 51.1 91.5 52.4 90 52.4C88.5 52.4 87.2 51.1 87.2 49.5C87.2 46.5 90 42 90 42Z" fill="#FFFFFF"/>
+                                </g>
+                                <g class="flame" style="animation-delay: 0.2s;">
+                                    <path d="M110 26C110 26 116 35 116 40.5C116 44 113.3 46.8 110 46.8C106.7 46.8 104 44 104 40.5C104 35 110 26 110 26Z" fill="#FFFFFF"/>
+                                    <path d="M110 33C110 33 113 38 113 41C113 42.7 111.7 44 110 44C108.3 44 107 42.7 107 41C107 38 110 33 110 33Z" fill="#FFFFFF"/>
+                                </g>
+                                <g class="flame" style="animation-delay: 0.4s;">
+                                    <path d="M130 36C130 36 135.5 44 135.5 49C135.5 52.2 133 54.8 130 54.8C127 54.8 124.5 52.2 124.5 49C124.5 44 130 36 130 36Z" fill="#EDEDEB"/>
+                                    <path d="M130 42C130 42 132.8 46.5 132.8 49.5C132.8 51.1 131.5 52.4 130 52.4C128.5 52.4 127.2 51.1 127.2 49.5C127.2 46.5 130 42 130 42Z" fill="#FFFFFF"/>
+                                </g>
+                            </g>
+
+                            <!-- Smoke Puffs -->
+                            <g id="smoke-group">
+                                <circle class="smoke-puff" cx="90" cy="48" r="4" fill="#B5B5B5"/>
+                                <circle class="smoke-puff" cx="110" cy="40" r="5" fill="#B5B5B5"/>
+                                <circle class="smoke-puff" cx="130" cy="48" r="4" fill="#B5B5B5"/>
+                            </g>
+
+                            <defs>
+                                <radialGradient id="cakeMonoGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 115) rotate(90) scale(82)">
+                                    <stop stop-color="#FFFFFF" stop-opacity="0.16"/>
+                                    <stop offset="1" stop-color="#0A0A0A" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <p id="wish-prompt" class="text-xs sm:text-sm text-mistgray mt-2 px-5 py-2.5 rounded-full bg-graphite border border-deepgray inline-block transition-all duration-500">
+                        Ketuk kue atau lilin untuk meniupnya &amp; buat harapan
+                    </p>
+                </div>
+
+                <!-- Scroll Down Indicator -->
+                <a href="#surat-cinta" class="inline-flex flex-col items-center text-coolgray hover:text-purewhite transition-colors mt-6 text-xs tracking-[0.25em] uppercase gap-2">
+                    <span>Baca Suratku</span>
+                    <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. SURAT CINTA DARI MIMA
+        =========================================== -->
+        <section id="surat-cinta" class="py-20 px-6 reveal-section">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="text-coolgray text-xs uppercase tracking-[0.28em] mb-2 font-medium">Dari Hati</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-purewhite tracking-tight">Sepucuk Surat untuk Blu</h2>
+                </div>
+
+                <div class="bg-graphite text-softwhite rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-deepgray">
+                    <!-- Minimalist Snoopy-Inspired Musical Note Corner SVG -->
+                    <div class="absolute top-6 right-6 opacity-60 pointer-events-none select-none">
+                        <svg class="w-12 h-12 text-lightgray" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 44C22 47.3137 18.866 50 15 50C11.134 50 8 47.3137 8 44C8 40.6863 11.134 38 15 38C18.866 38 22 40.6863 22 44Z" fill="#EDEDEB"/>
+                            <path d="M50 38C50 41.3137 46.866 44 43 44C39.134 44 36 41.3137 36 38C36 34.6863 39.134 32 43 32C46.866 32 50 34.6863 50 38Z" fill="#EDEDEB"/>
+                            <path d="M22 44V16L50 10V38" stroke="#EDEDEB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <p class="text-lg sm:text-xl text-purewhite font-semibold mb-6">
+                        Hai Blu sayang, selamat ulang tahun yang ke-24 ya!
+                    </p>
+
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed text-mistgray font-normal">
+                        <p>
+                            Nggak kerasa hari ini kamu resmi menginjak usia 24 tahun. Terima kasih ya sudah tumbuh menjadi Surya yang hebat, sabar, dan selalu bikin hari-hariku terasa jauh lebih tenang dan hangat.
+                        </p>
+                        <p>
+                            Di umur yang baru ini, aku nggak minta banyak selain semoga kamu selalu dikasih kesehatan, ketenangan hati, dan kebahagiaan yang nggak pernah putus. Semoga semua rencana baik yang lagi kamu kejar dan mimpi-mimpi yang sering kamu ceritain ke aku, semuanya dilancarkan jalannya satu per satu.
+                        </p>
+                        <p>
+                            Kalau nanti ada hari-hari yang terasa berat atau melelahkan, ingat ya kamu nggak pernah sendirian. Ada aku yang bakal selalu siap dengerin cerita kamu, nemenin kamu ngopi, dan jadi tempat paling nyaman buat kamu pulang.
+                        </p>
+                        <p>
+                            Tetap jadi Blu yang tulus, keren, dan penuh semangat ya. Selamat merayakan 24 tahun kehidupan yang berharga ini!
+                        </p>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-deepgray flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-coolgray uppercase tracking-[0.2em]">Dengan penuh sayang,</p>
+                            <p class="text-xl sm:text-2xl text-purewhite font-bold mt-1">Yemima (Mima)</p>
+                        </div>
+                        <span class="text-purewhite text-xl">♡</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. 6 KARTU ALASAN (FLIP CARDS MONOKROM)
+        =========================================== -->
+        <section class="py-20 px-6 reveal-section">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-coolgray text-xs uppercase tracking-[0.28em] mb-2 font-medium">Little Things</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-purewhite tracking-tight mb-3">Kenapa Blu Begitu Spesial?</h2>
+                    <p class="text-lightgray text-sm sm:text-base">Ketuk masing-masing kartu di bawah ini ya</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-graphite border border-deepgray hover:border-lightgray/50 transition-colors">
+                                <span class="text-xs tracking-[0.25em] text-coolgray font-semibold mb-2">01</span>
+                                <h3 class="text-xl text-purewhite font-semibold">Rasa Tenang</h3>
+                                <p class="text-xs text-coolgray mt-3">Ketuk untuk membuka</p>
+                            </div>
+                            <div class="flip-card-back bg-offwhite text-obsidian border border-purewhite">
+                                <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                    Karena kamu selalu punya cara sederhana buat bikin aku merasa tenang, bahkan di hari yang paling riuh sekalipun.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-graphite border border-deepgray hover:border-lightgray/50 transition-colors">
+                                <span class="text-xs tracking-[0.25em] text-coolgray font-semibold mb-2">02</span>
+                                <h3 class="text-xl text-purewhite font-semibold">Pendengar Terbaik</h3>
+                                <p class="text-xs text-coolgray mt-3">Ketuk untuk membuka</p>
+                            </div>
+                            <div class="flip-card-back bg-offwhite text-obsidian border border-purewhite">
+                                <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                    Cerita receh sampai keluh kesahku selalu kamu tanggapi dengan sabar dan sepenuh hati.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-graphite border border-deepgray hover:border-lightgray/50 transition-colors">
+                                <span class="text-xs tracking-[0.25em] text-coolgray font-semibold mb-2">03</span>
+                                <h3 class="text-xl text-purewhite font-semibold">Kehangatan Surya</h3>
+                                <p class="text-xs text-coolgray mt-3">Ketuk untuk membuka</p>
+                            </div>
+                            <div class="flip-card-back bg-offwhite text-obsidian border border-purewhite">
+                                <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                    Sesuai namamu, Surya, kehadiranmu selalu membawa kehangatan dan energi positif di sekitarku.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-graphite border border-deepgray hover:border-lightgray/50 transition-colors">
+                                <span class="text-xs tracking-[0.25em] text-coolgray font-semibold mb-2">04</span>
+                                <h3 class="text-xl text-purewhite font-semibold">Tawa &amp; Humor</h3>
+                                <p class="text-xs text-coolgray mt-3">Ketuk untuk membuka</p>
+                            </div>
+                            <div class="flip-card-back bg-offwhite text-obsidian border border-purewhite">
+                                <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                    Selera humormu dan tawa kamu selalu sukses jadi obat paling ampuh buat ngilangin capekku.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-graphite border border-deepgray hover:border-lightgray/50 transition-colors">
+                                <span class="text-xs tracking-[0.25em] text-coolgray font-semibold mb-2">05</span>
+                                <h3 class="text-xl text-purewhite font-semibold">Kerja Kerasmu</h3>
+                                <p class="text-xs text-coolgray mt-3">Ketuk untuk membuka</p>
+                            </div>
+                            <div class="flip-card-back bg-offwhite text-obsidian border border-purewhite">
+                                <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                    Aku kagum sama semangatmu memperjuangkan apa yang kamu impikan. Bangga banget sama kamu!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-graphite border border-deepgray hover:border-lightgray/50 transition-colors">
+                                <span class="text-xs tracking-[0.25em] text-coolgray font-semibold mb-2">06</span>
+                                <h3 class="text-xl text-purewhite font-semibold">Apa Adanya Kamu</h3>
+                                <p class="text-xs text-coolgray mt-3">Ketuk untuk membuka</p>
+                            </div>
+                            <div class="flip-card-back bg-offwhite text-obsidian border border-purewhite">
+                                <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                    Sesederhana karena kamu adalah kamu. Tidak pernah berhenti jadi Blu yang tulus dan penyayang.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. FOTO KENANGAN HITAM-PUTIH (YEARLY ARCHIVE)
+        =========================================== -->
+        <section id="foto-kenangan" class="py-20 px-6 reveal-section">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-coolgray text-xs uppercase tracking-[0.28em] mb-2 font-medium">Our Yearly Archive</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-purewhite tracking-tight mb-3">Kenangan Ulang Tahun Kita</h2>
+                    <p class="text-lightgray text-sm sm:text-base max-w-md mx-auto">
+                        Satu kotak untuk setiap tahun yang kita rayakan bersama. Dimulai dari tahun 2026 ini.
+                    </p>
+                </div>
+
+                <!-- Responsive Grid Timeline Gallery -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+                    <!-- 2026 Card (Filled & Highlighted) -->
+                    <div class="bg-softwhite text-obsidian p-4 sm:p-5 pb-7 rounded-2xl shadow-2xl border-2 border-purewhite relative flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="flex items-center justify-between mb-3 px-1">
+                                <span class="text-xs uppercase tracking-[0.22em] font-bold text-obsidian">2026</span>
+                                <span class="text-[11px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-obsidian text-purewhite font-semibold">First</span>
+                            </div>
+                            <div class="overflow-hidden rounded-xl bg-charcoal aspect-[3/4] relative">
+                                <img
+                                    src="WhatsApp Image 2026-12-29 at 21.58.03.jpeg"
+                                    alt="Foto Surya dan Yemima hitam putih tahun 2026"
+                                    class="w-full h-full object-cover object-center photo-bw"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x800/171717/F5F5F3?text=Letakkan+File+Foto%0ADi+Folder+Yang+Sama';"
+                                >
+                            </div>
+                        </div>
+                        <div class="mt-5 text-center px-1">
+                            <p class="text-sm sm:text-base font-semibold text-obsidian leading-snug">
+                                Perayaan Ulang tahun pertama mima di tahun 2026 — ditunggu tahun-tahun berikutnya.
+                            </p>
+                            <p class="text-[11px] uppercase tracking-[0.22em] text-slategray mt-2.5 font-medium">
+                                Blu &amp; Mima · 24.11.2026
+                            </p>
+                        </div>
+                    </div>
+
+                     <!-- 2027 Card (Placeholder) -->
+                    <div class="rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[360px] bg-graphite transition-colors duration-300 hover:bg-charcoal/80" style="border: 1.5px dashed #555555;">
+                        <div class="w-12 h-12 rounded-full bg-charcoal border border-deepgray flex items-center justify-center mb-4 text-mistgray">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl font-bold text-purewhite tracking-tight mb-2">2026</h3>
+                        <p class="text-sm text-lightgray max-w-[220px] leading-relaxed">
+                            Coming soon — menunggu foto ulang tahun surya 
+                        </p>
+                        <span class="mt-5 text-[11px] uppercase tracking-[0.22em] text-coolgray px-3 py-1 rounded-full border border-deepgray">
+                            Chapter 02
+                        </span>
+                    </div>
+
+                    <!-- 2027 Card (Placeholder) -->
+                    <div class="rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[360px] bg-graphite transition-colors duration-300 hover:bg-charcoal/80" style="border: 1.5px dashed #555555;">
+                        <div class="w-12 h-12 rounded-full bg-charcoal border border-deepgray flex items-center justify-center mb-4 text-mistgray">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl font-bold text-purewhite tracking-tight mb-2">2027</h3>
+                        <p class="text-sm text-lightgray max-w-[220px] leading-relaxed">
+                            Coming soon — menunggu cerita baru kita
+                        </p>
+                        <span class="mt-5 text-[11px] uppercase tracking-[0.22em] text-coolgray px-3 py-1 rounded-full border border-deepgray">
+                            Chapter 03
+                        </span>
+                    </div>
+
+                    <!-- 2028 Card (Placeholder) -->
+                    <div class="rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[360px] bg-graphite transition-colors duration-300 hover:bg-charcoal/80" style="border: 1.5px dashed #555555;">
+                        <div class="w-12 h-12 rounded-full bg-charcoal border border-deepgray flex items-center justify-center mb-4 text-mistgray">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl font-bold text-purewhite tracking-tight mb-2">2028</h3>
+                        <p class="text-sm text-lightgray max-w-[220px] leading-relaxed">
+                            Locked — foto berikutnya di sini
+                        </p>
+                        <span class="mt-5 text-[11px] uppercase tracking-[0.22em] text-coolgray px-3 py-1 rounded-full border border-deepgray">
+                            Chapter 04
+                        </span>
+                    </div>
+
+                    <!-- 2029 Card (Placeholder) -->
+                    <div class="rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[360px] bg-graphite transition-colors duration-300 hover:bg-charcoal/80" style="border: 1.5px dashed #555555;">
+                        <div class="w-12 h-12 rounded-full bg-charcoal border border-deepgray flex items-center justify-center mb-4 text-mistgray">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl font-bold text-purewhite tracking-tight mb-2">2029</h3>
+                        <p class="text-sm text-lightgray max-w-[220px] leading-relaxed">
+                            Still counting with you
+                        </p>
+                        <span class="mt-5 text-[11px] uppercase tracking-[0.22em] text-coolgray px-3 py-1 rounded-full border border-deepgray">
+                            Chapter 05
+                        </span>
+                    </div>
+
+                    <!-- 2030 Card (Placeholder) -->
+                    <div class="rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[360px] bg-graphite transition-colors duration-300 hover:bg-charcoal/80 sm:col-span-2 lg:col-span-2" style="border: 1.5px dashed #555555;">
+                        <div class="w-12 h-12 rounded-full bg-charcoal border border-deepgray flex items-center justify-center mb-4 text-mistgray">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl font-bold text-purewhite tracking-tight mb-2">2030</h3>
+                        <p class="text-sm text-lightgray max-w-[260px] leading-relaxed">
+                            And forever after...
+                        </p>
+                        <span class="mt-5 text-[11px] uppercase tracking-[0.22em] text-coolgray px-3 py-1 rounded-full border border-deepgray">
+                            Chapter 06 &amp; Beyond
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. FOOTER DENGAN ILUSTRASI SNOOPY GARIS
+        =========================================== -->
+        <footer class="py-14 px-6 text-center border-t border-deepgray mt-8">
+            <div class="max-w-xl mx-auto flex flex-col items-center">
+                <!-- Minimalist Snoopy Sitting with Guitar/Music Silhouette -->
+                <svg class="w-16 h-16 text-softwhite mb-4 opacity-85" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi beagle dan balon hati putih">
+                    <!-- Body sitting -->
+                    <path d="M40 72C40 60 46 54 53 54C60 54 65 61 65 72C65 78 60 82 52 82C44 82 40 78 40 72Z" fill="#F5F5F3" stroke="#0A0A0A" stroke-width="2"/>
+                    <!-- Head -->
+                    <path d="M35 42C35 30 44 23 54 23C62 23 67 28 69 34C75 34 80 38 80 44C80 50 74 54 67 54C64 60 58 63 51 63C42 63 35 55 35 42Z" fill="#F5F5F3" stroke="#0A0A0A" stroke-width="2"/>
+                    <!-- Ear -->
+                    <path d="M44 37C39 40 37 49 39 57C40 61 43 62 45 58C47 54 47 45 44 37Z" fill="#0A0A0A"/>
+                    <!-- Sunglasses -->
+                    <rect x="52" y="34" width="12" height="8" rx="3" fill="#0A0A0A"/>
+                    <rect x="65" y="34" width="10" height="8" rx="3" fill="#0A0A0A"/>
+                    <!-- Nose -->
+                    <ellipse cx="78" cy="41" rx="3" ry="2" fill="#0A0A0A"/>
+                    <!-- Floating White Heart -->
+                    <path d="M26 28C26 28 19 23.5 19 19.3C19 17 20.8 15.2 23 15.2C24.4 15.2 25.5 16 26 17C26.5 16 27.6 15.2 29 15.2C31.2 15.2 33 17 33 19.3C33 23.5 26 28 26 28Z" fill="#FFFFFF"/>
+                </svg>
+
+                <p class="text-softwhite text-sm sm:text-base font-medium">
+                    Dibuat dengan penuh sayang oleh Mima untuk ulang tahun ke-24 Blu
+                </p>
+                <p class="text-coolgray text-xs mt-1.5 tracking-wide">
+                    30 Desember 2026 · Always cheering for you, Surya.
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+    =========================================== -->
+    <script>
+        // 1. Generate Monochrome Twinkling Stars
+        const starsContainer = document.getElementById('stars-container');
+        const starCount = 45;
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2.5 + 1.2;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2.5}s`);
+            star.style.animationDelay = `${Math.random() * 4}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // 2. Monochrome Confetti Engine (Black, White, Silver)
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+        let animationFrameId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const confettiColors = ['#FFFFFF', '#EDEDEB', '#D9D9D7', '#B5B5B5', '#858585', '#2E2E2E'];
+
+        function launchConfetti(count = 100) {
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: canvas.width * (0.2 + Math.random() * 0.6),
+                    y: canvas.height * 0.35 + (Math.random() * 60 - 30),
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() * -12) - 4,
+                    size: Math.random() * 7 + 4,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.25,
+                    opacity: 1
+                });
+            }
+            if (!animationFrameId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces.forEach((p, index) => {
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    confettiPieces.splice(index, 1);
+                }
+            });
+
+            if (confettiPieces.length > 0) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                animationFrameId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // 3. Envelope Gate Open Logic
+        const openGateBtn = document.getElementById('open-gate-btn');
+        const envelopeGate = document.getElementById('envelope-gate');
+        const mainContent = document.getElementById('main-content');
+
+        openGateBtn.addEventListener('click', () => {
+            envelopeGate.classList.add('hidden-gate');
+            mainContent.classList.remove('hidden');
+            setTimeout(() => {
+                mainContent.classList.remove('opacity-0');
+                launchConfetti(120);
+                initScrollReveal();
+            }, 150);
+            setTimeout(() => {
+                envelopeGate.style.display = 'none';
+            }, 850);
+        });
+
+        // 4. Interactive Candle Blow Out
+        const cakeContainer = document.getElementById('cake-container');
+        const flames = document.querySelectorAll('.flame');
+        const smokePuffs = document.querySelectorAll('.smoke-puff');
+        const wishPrompt = document.getElementById('wish-prompt');
+        let candlesBlown = false;
+
+        function blowCandles() {
+            if (!candlesBlown) {
+                candlesBlown = true;
+                flames.forEach(f => f.classList.add('extinguished'));
+                smokePuffs.forEach(s => s.classList.add('active'));
+                wishPrompt.innerHTML = '<strong>Make a wish, Blu!</strong> Semoga semua harapan baikmu terkabul di usia 24 tahun.';
+                wishPrompt.classList.add('border-purewhite/60', 'text-purewhite');
+                launchConfetti(130);
+            } else {
+                candlesBlown = false;
+                flames.forEach(f => f.classList.remove('extinguished'));
+                smokePuffs.forEach(s => s.classList.remove('active'));
+                wishPrompt.innerHTML = 'Ketuk kue atau lilin untuk meniupnya &amp; buat harapan';
+                wishPrompt.classList.remove('border-purewhite/60', 'text-purewhite');
+            }
+        }
+        cakeContainer.addEventListener('click', blowCandles);
+        cakeContainer.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                blowCandles();
+            }
+        });
+
+        // 5. Scroll Reveal Observer
+        function initScrollReveal() {
+            const sections = document.querySelectorAll('.reveal-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        // 6. Confetti Button
+        document.getElementById('confetti-btn').addEventListener('click', () => {
+            launchConfetti(90);
+        });
+
+        // 7. Happy Birthday Melody (Web Audio API)
+        let audioCtx = null;
+        let isPlaying = false;
+        const musicBtn = document.getElementById('music-btn');
+        const musicLabel = document.getElementById('music-label');
+
+        const melodyNotes = [
+            [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+            [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+            [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 2],
+            [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.5]
+        ];
+
+        function playBirthdayTune() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isPlaying = true;
+            musicLabel.textContent = 'Memutar...';
+            musicBtn.classList.add('border-purewhite', 'text-purewhite');
+
+            let currentTime = audioCtx.currentTime + 0.05;
+            const tempo = 0.42;
+
+            melodyNotes.forEach(([freq, beats]) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, currentTime);
+
+                gain.gain.setValueAtTime(0.001, currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.14, currentTime + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.001, currentTime + beats * tempo);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(currentTime);
+                osc.stop(currentTime + beats * tempo + 0.05);
+                currentTime += beats * tempo;
+            });
+
+            const totalDuration = (currentTime - audioCtx.currentTime) * 1000;
+            setTimeout(() => {
+                isPlaying = false;
+                musicLabel.textContent = 'Putar Melodi';
+                musicBtn.classList.remove('border-purewhite', 'text-purewhite');
+            }, totalDuration);
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                playBirthdayTune();
+            }
+        });
+    </script>
+</body>
+</html>
